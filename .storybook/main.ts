@@ -12,10 +12,7 @@ const config: StorybookConfig = {
    *
    * (Also includes MDX if you decide to add docs later.)
    */
-  stories: [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|ts|tsx)",
-  ],
+  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
 
   /**
    * You asked to skip `@storybook/addon-essentials`.

@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "panda:prepare": "panda codegen && panda cssgen \"src/**/*.{ts,tsx}\" -o src/ui/styled-system/styles.css",
+    "panda:watch": "panda codegen --watch",
+    "dev": "npm run panda:prepare && next dev",
+    "build": "npm run panda:prepare && next build",
     "start": "next start",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "npm run panda:prepare && storybook dev -p 6006",
     "lint": "eslint",
     "lint:fix": "eslint --fix"
   },
@@ -17,6 +19,9 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@pandacss/dev": "^1.7.2",
+    "@pandacss/preset-base": "^1.7.2",
+    "@pandacss/preset-panda": "^1.7.2",
     "@storybook/addon-links": "^10.1.8",
     "@storybook/nextjs": "^10.1.8",
     "@types/node": "^20",

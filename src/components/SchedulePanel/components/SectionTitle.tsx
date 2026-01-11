@@ -1,4 +1,4 @@
-import styles from "../SchedulePanel.module.css";
+import { Text } from "@/ui/components";
 
 export interface SectionTitleProps {
   day: Date;
@@ -38,8 +38,18 @@ export default function SectionTitle(props: SectionTitleProps) {
   const now = new Date();
 
   return (
-    <div className={[styles.sectionTitle, className].filter(Boolean).join(" ")}>
+    <Text
+      as="div"
+      className={className}
+      css={{
+        color: "textSecondary",
+        fontSize: "md",
+        lineHeight: "md",
+        fontWeight: 600,
+        opacity: 0.85,
+      }}
+    >
       {formatDayTitle(day, now)}
-    </div>
+    </Text>
   );
 }

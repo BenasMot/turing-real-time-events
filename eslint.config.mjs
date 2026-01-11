@@ -20,6 +20,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+
+    // Panda generated output (not authored code)
+    "src/ui/styled-system/**",
   ]),
 ]);
 

@@ -5,38 +5,82 @@ import { useScheduleEntries } from "@/hooks/useScheduleEntries";
 
 import SectionTitle from "./components/SectionTitle";
 import ScheduleEventCard from "../EventCard/EventCard";
-import styles from "./SchedulePanel.module.css";
+import { Box, Card, Text } from "@/ui/components";
 
 export default function SchedulePanel() {
   const entries = useScheduleEntries();
   const groups = useGroupedScheduleEntries(entries);
 
   return (
-    <aside className={styles.panel} aria-label="Schedule panel">
-      <div className={styles.header}>
-        <h2 className={styles.title}>{"My schedule"}</h2>
-      </div>
+    <Card
+      as="aside"
+      aria-label="Schedule panel"
+      variant="elevated"
+      radius={{ base: "md", md: "lg" }}
+      css={{
+        backgroundColor: "surface2",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "borderSubtle",
 
-      <div className={styles.sections}>
+        padding: { base: "16px", md: "20px" },
+      }}
+    >
+      <Box
+        flex
+        align="center"
+        justify="center"
+        css={{ padding: "8px 0 16px 0" }}
+      >
+        <Text
+          as="h2"
+          css={{
+            color: "fg",
+            fontSize: "20px",
+            lineHeight: "26px",
+            fontWeight: 600,
+            letterSpacing: "-0.3px",
+            margin: 0,
+          }}
+        >
+          {"My schedule"}
+        </Text>
+      </Box>
+
+      <Box css={{ display: "grid", gap: { base: "16px", md: "20px" } }}>
         {groups.map((group) => (
-          <div key={group.day.toISOString()} className={styles.section}>
+          <Box
+            key={group.day.toISOString()}
+            css={{ display: "grid", gap: "12px" }}
+          >
             <SectionTitle day={group.day} />
 
             {group.entries.length === 0 ? (
-              <div className={styles.emptyState}>No events today.</div>
+              <Card
+                radius="md"
+                css={{
+                  backgroundColor: "surface3",
+                  color: "textSecondary",
+                  padding: "16px",
+                }}
+              >
+                <Text as="div" variant="muted" size="md">
+                  No events today.
+                </Text>
+              </Card>
             ) : (
-              <div className={styles.items}>
+              <Box css={{ display: "grid", gap: "10px" }}>
                 {group.entries.map((item) => (
                   <ScheduleEventCard
                     key={`${item.type}:${item.id}`}
                     entry={item}
                   />
                 ))}
-              </div>
+              </Box>
             )}
-          </div>
+          </Box>
         ))}
-      </div>
-    </aside>
+      </Box>
+    </Card>
   );
 }
