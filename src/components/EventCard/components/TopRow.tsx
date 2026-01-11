@@ -17,6 +17,8 @@ function cx(...parts: Array<string | false | null | undefined>) {
 export default function TopRow(props: TopRowProps) {
   const { title, startTime, endTime, statusLabel, state, className } = props;
 
+  const showTimes = state !== "overdue";
+
   return (
     <div className={cx(styles.topRow, className)}>
       <div className={styles.title} title={title}>
@@ -24,7 +26,7 @@ export default function TopRow(props: TopRowProps) {
       </div>
 
       <div className={styles.rightMeta}>
-        {statusLabel ? (
+        {statusLabel && (
           <div
             className={cx(
               styles.statusLabel,
@@ -34,9 +36,9 @@ export default function TopRow(props: TopRowProps) {
           >
             {statusLabel}
           </div>
-        ) : (
-          <Times startTime={startTime} endTime={endTime} />
         )}
+
+        {showTimes ? <Times startTime={startTime} endTime={endTime} /> : null}
       </div>
     </div>
   );

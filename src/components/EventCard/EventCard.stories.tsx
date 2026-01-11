@@ -19,6 +19,10 @@ const meta: Meta<typeof ScheduleEventCard> = {
   component: ScheduleEventCard,
   parameters: {
     layout: "padded",
+    backgrounds: {
+      default: "black-18",
+      values: [{ name: "black-18", value: "#2E3038" }],
+    },
   },
   args: {
     entry: baseEventEntry,

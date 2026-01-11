@@ -1,16 +1,36 @@
 .card {
   width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   border: 0;
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  background: var(--app-surface-4);
-  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 6px 12px;
+  height: 48px;
+
+  background: var(--color-black-22);
+  color: var(--color-grey-92);
   text-align: left;
 
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
 
   box-shadow: none;
+}
+
+.card > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "title meta"
+    "kind meta";
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
 }
 
 .interactive {
@@ -25,18 +45,17 @@
 }
 
 .topRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
+  display: contents;
 }
 
 .title {
-  font-size: 18px;
-  line-height: 22px;
-  font-weight: 500;
-  letter-spacing: -0.2px;
+  grid-area: title;
+
+  font-family: Roboto, var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: normal;
 
   white-space: nowrap;
   overflow: hidden;
@@ -44,18 +63,22 @@
 }
 
 .rightMeta {
+  grid-area: meta;
+
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 12px;
   flex: 0 0 auto;
+  margin-left: 0;
 }
 
 .statusLabel {
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 500;
-  opacity: 0.9;
+  font-family: Roboto, var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  opacity: 1;
 }
 
 .statusLabel_overdue {
@@ -67,26 +90,26 @@
 }
 
 .bottomRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
+  display: contents;
 }
 
 .kindWrap {
+  grid-area: kind;
+
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
 .kind {
-  font-size: 12px;
-  line-height: 14px;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  opacity: 0.75;
+  font-family: Roboto, var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: normal;
+  opacity: 0.5;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--color-grey-92);
 }
 
 /* Type accent colors */
@@ -112,14 +135,15 @@
   display: grid;
   justify-items: end;
   gap: 2px;
-  color: var(--text-secondary);
-  opacity: 0.85;
+  color: var(--color-grey-92);
+  opacity: 0.5;
 }
 
 .time {
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 500;
+  font-family: Roboto, var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
 }
 
 /* -----------------------------
@@ -127,38 +151,34 @@
 ------------------------------ */
 
 .state_neutral {
-  background: var(--app-surface-4);
-  color: var(--text-primary);
+  background: var(--color-black-22);
+  color: var(--color-grey-92);
 }
 
-/* In progress (orange/yellow card) */
+/* In progress (yellow card) */
 .state_in_progress {
   background: var(--color-yellow);
   color: var(--color-grey-92);
 }
 
-.state_in_progress .times,
-.state_in_progress .kind {
-  color: rgba(255, 255, 255, 0.75);
-}
-
+/* Figma: "Live" label stays Yellow */
 .state_in_progress .statusLabel_live {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--color-yellow);
 }
 
 /* Past (dimmed card) */
 .state_past {
-  background: var(--app-surface-3);
-  color: rgba(224, 224, 225, 0.35);
+  background: var(--color-black-22);
+  opacity: 0.4;
+  color: var(--color-grey-50);
 }
 
 .state_past .times,
 .state_past .kind {
-  color: rgba(122, 124, 133, 0.45);
+  color: var(--color-grey-50);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Past hover appears similar to neutral hover in your screenshot */
   .interactive.state_past:hover {
     filter: brightness(1.08);
   }
@@ -166,8 +186,8 @@
 
 /* Overdue (neutral card, with red label) */
 .state_overdue {
-  background: var(--app-surface-4);
-  color: var(--text-primary);
+  background: var(--color-black-22);
+  color: var(--color-grey-92);
 }
 
 .state_overdue .statusLabel_overdue {

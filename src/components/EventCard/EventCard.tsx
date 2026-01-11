@@ -2,7 +2,6 @@ import { EventCategory } from "@/types/Event";
 import { ReviewState } from "@/types/Review";
 import { ScheduleEntry, ScheduleEntryType } from "@/types/ScheduleEntry";
 import KindLabel from "./components/KindLabel";
-import Times from "./components/Times";
 import TopRow from "./components/TopRow";
 import styles from "./EventCard.module.css";
 import { cx } from "@/utils/cx";
@@ -119,10 +118,6 @@ export default function ScheduleEventCard(props: ScheduleEventCardProps) {
         <div className={styles.bottomRow}>
           <div className={styles.kindWrap}>
             <KindLabel kind={kind} />
-          </div>
-
-          <div className={styles.timesWrap}>
-            {statusLabel && <Times startTime={startTime} endTime={endTime} />}
           </div>
         </div>
       </div>
