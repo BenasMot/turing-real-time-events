@@ -105,6 +105,7 @@ export default function Card<T extends ElementType = "div">(
       className={className}
       style={style}
       css={{
+        textAlign: "start",
         borderRadius: radius,
         ...variantStyles,
         ...(borderStyles ?? {}),
