@@ -2,6 +2,8 @@ import { EventCategory } from "@/types/Event";
 import { ReviewState } from "@/types/Review";
 import { ScheduleEntry, ScheduleEntryType } from "@/types/ScheduleEntry";
 import { Box, ClickableCard, Label, Text } from "@/ui/components";
+import EventModal from "../EventModal/EventModal";
+import { useState } from "react";
 
 export type ScheduleEventKind = "session" | "meeting" | "correction";
 
@@ -89,10 +91,14 @@ export default function ScheduleEventCard(props: ScheduleEventCardProps) {
 
   const ariaLabel = `${entry.summary}, ${startTime}–${endTime}`;
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const handleClick = () => {
-    if (entry.url) {
-      window.location.assign(entry.url);
-    }
+    setIsModalOpen(true);
+  };
+
+  const handleClose = () => {
+    setIsModalOpen(false);
   };
 
   const isInProgress = state === "in_progress";
@@ -117,114 +123,118 @@ export default function ScheduleEventCard(props: ScheduleEventCardProps) {
       : "neutral";
 
   return (
-    <ClickableCard
-      onClick={handleClick}
-      aria-label={ariaLabel}
-      className={className}
-      padding="none"
-      css={{
-        ...(isInProgress ? { backgroundColor: "warning" } : null),
-        ...(isPast ? { opacity: 0.4, color: "textSecondary" } : null),
-        ...(isPast ? { _hover: { filter: "brightness(1.08)" } } : null),
-        height: "48px",
-        padding: "6px 12px",
-        display: "flex",
-        alignItems: "center",
-        gap: "12px",
-      }}
-    >
-      <Box
-        flex
-        align="center"
-        justify="space-between"
-        gap="12px"
-        css={{ flex: "1 1 auto" }}
+    <>
+      <ClickableCard
+        onClick={handleClick}
+        aria-label={ariaLabel}
+        className={className}
+        padding="none"
+        css={{
+          ...(isInProgress ? { backgroundColor: "warning" } : null),
+          ...(isPast ? { opacity: 0.4, color: "textSecondary" } : null),
+          ...(isPast ? { _hover: { filter: "brightness(1.08)" } } : null),
+          height: "48px",
+          padding: "6px 12px",
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
+        }}
       >
-        <Box flex direction="column" justify="center" gap="2px">
-          <Text
-            as="div"
-            css={{
-              fontSize: "md",
-              lineHeight: "md",
-              fontWeight: 400,
-              color: fg,
-              ...(isPast ? { color: "textSecondary" } : null),
-            }}
-            truncate
-            title={title}
-          >
-            {title}
-          </Text>
-
-          <Label
-            text={kindLabel}
-            kind="neutral"
-            size="sm"
-            muted
-            transform="uppercase"
-            css={{
-              letterSpacing: "0.02em",
-              color: kindColor,
-              ...(isPast ? { color: "textSecondary" } : null),
-            }}
-          />
-        </Box>
-
         <Box
-          css={{
-            flex: "0 0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            gap: "12px",
-          }}
+          flex
+          align="center"
+          justify="space-between"
+          gap="12px"
+          css={{ flex: "1 1 auto" }}
         >
-          {statusLabel ? (
-            <Label
-              text={statusLabel}
-              kind={statusKind}
-              size="sm"
+          <Box flex direction="column" justify="center" gap="2px">
+            <Text
+              as="div"
               css={{
+                fontSize: "md",
+                lineHeight: "md",
+                fontWeight: 400,
+                color: fg,
                 ...(isPast ? { color: "textSecondary" } : null),
-                ...(isInProgress ? { color: "warning" } : null),
-                ...(isOverdue ? { color: "danger" } : null),
+              }}
+              truncate
+              title={title}
+            >
+              {title}
+            </Text>
+
+            <Label
+              text={kindLabel}
+              kind="neutral"
+              size="sm"
+              muted
+              transform="uppercase"
+              css={{
+                letterSpacing: "0.02em",
+                color: kindColor,
+                ...(isPast ? { color: "textSecondary" } : null),
               }}
             />
-          ) : null}
+          </Box>
 
-          {showTimes ? (
-            <Box
-              aria-label="time range"
-              flex
-              direction="column"
-              align="flex-end"
-              gap="2px"
-              css={{
-                color: fg,
-                opacity: 0.5,
-                ...(isPast ? { color: "textSecondary" } : null),
-              }}
-            >
-              {startTime ? (
-                <Text
-                  as="div"
-                  css={{ fontSize: "sm", lineHeight: "sm", fontWeight: 400 }}
-                >
-                  {startTime}
-                </Text>
-              ) : null}
-              {endTime ? (
-                <Text
-                  as="div"
-                  css={{ fontSize: "sm", lineHeight: "sm", fontWeight: 400 }}
-                >
-                  {endTime}
-                </Text>
-              ) : null}
-            </Box>
-          ) : null}
+          <Box
+            css={{
+              flex: "0 0 auto",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              gap: "12px",
+            }}
+          >
+            {statusLabel ? (
+              <Label
+                text={statusLabel}
+                kind={statusKind}
+                size="sm"
+                css={{
+                  ...(isPast ? { color: "textSecondary" } : null),
+                  ...(isInProgress ? { color: "warning" } : null),
+                  ...(isOverdue ? { color: "danger" } : null),
+                }}
+              />
+            ) : null}
+
+            {showTimes ? (
+              <Box
+                aria-label="time range"
+                flex
+                direction="column"
+                align="flex-end"
+                gap="2px"
+                css={{
+                  color: fg,
+                  opacity: 0.5,
+                  ...(isPast ? { color: "textSecondary" } : null),
+                }}
+              >
+                {startTime ? (
+                  <Text
+                    as="div"
+                    css={{ fontSize: "sm", lineHeight: "sm", fontWeight: 400 }}
+                  >
+                    {startTime}
+                  </Text>
+                ) : null}
+                {endTime ? (
+                  <Text
+                    as="div"
+                    css={{ fontSize: "sm", lineHeight: "sm", fontWeight: 400 }}
+                  >
+                    {endTime}
+                  </Text>
+                ) : null}
+              </Box>
+            ) : null}
+          </Box>
         </Box>
-      </Box>
-    </ClickableCard>
+      </ClickableCard>
+
+      <EventModal entry={entry} isOpen={isModalOpen} onClose={handleClose} />
+    </>
   );
 }

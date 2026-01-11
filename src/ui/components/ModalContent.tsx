@@ -33,8 +33,10 @@ export interface ModalBodyProps extends PropsWithChildren {
   style?: CSSProperties;
 }
 
-export interface ModalCloseButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+export interface ModalCloseButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> {
   className?: string;
 }
 
@@ -146,7 +148,10 @@ export function ModalHeader(props: ModalHeaderProps) {
       <div className={closeWrapClassName}>
         {rightSlot}
         {onClose ? (
-          <ModalCloseButton aria-label={closeButtonAriaLabel} onClick={onClose} />
+          <ModalCloseButton
+            aria-label={closeButtonAriaLabel}
+            onClick={onClose}
+          />
         ) : null}
       </div>
     </div>
