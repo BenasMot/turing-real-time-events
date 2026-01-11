@@ -1,5 +1,6 @@
 import SchedulePanel from "../components/SchedulePanel/SchedulePanel";
-import { Box, Button, Card, Text } from "../ui/components";
+import LiveHeaderCta from "../components/LiveHeaderCta/LiveHeaderCta";
+import { Box, Card, Text } from "../ui/components";
 
 export default function HomePage() {
   return (
@@ -31,9 +32,7 @@ export default function HomePage() {
             justifyContent: "flex-end",
           }}
         >
-          <Button variant="primary" size="md">
-            Open session (JTL Lina) at 13:00
-          </Button>
+          <LiveHeaderCta />
         </Box>
       </Box>
 
