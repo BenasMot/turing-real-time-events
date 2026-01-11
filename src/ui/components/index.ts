@@ -20,3 +20,16 @@ export { default as Modal } from "./Modal";
 export type { ModalProps } from "./Modal";
 
 export { default as ModalHost } from "./ModalHost";
+
+export { default as ModalContent } from "./ModalContent";
+export {
+  ModalBody as ModalContentBody,
+  ModalCloseButton as ModalContentCloseButton,
+  ModalHeader as ModalContentHeader,
+} from "./ModalContent";
+export type {
+  ModalBodyProps as ModalContentBodyProps,
+  ModalCloseButtonProps as ModalContentCloseButtonProps,
+  ModalContentProps,
+  ModalHeaderProps as ModalContentHeaderProps,
+} from "./ModalContent";
