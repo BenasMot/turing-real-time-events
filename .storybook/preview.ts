@@ -1,11 +1,8 @@
 import type { Preview } from "storybook";
 
-/**
- * Global Storybook preview configuration.
- *
- * Note: For Next.js apps, `@storybook/nextjs` handles most of the framework
- * integration automatically (routing, image, webpack, etc.).
- */
+import "../src/app/globals.css";
+import "../src/ui/styled-system/styles.css";
+
 const preview: Preview = {
   parameters: {
     actions: { argTypesRegex: "^on[A-Z].*" },
@@ -17,6 +14,14 @@ const preview: Preview = {
     },
     nextjs: {
       appDirectory: true,
+    },
+    backgrounds: {
+      default: "app",
+      values: [
+        { name: "app", value: "#202128" },
+        { name: "black", value: "#000000" },
+        { name: "white", value: "#ffffff" },
+      ],
     },
   },
 };
