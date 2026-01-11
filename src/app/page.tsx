@@ -1,5 +1,5 @@
 import * as React from "react";
-import SchedulePanel from "../components/Schedule/SchedulePanel";
+import SchedulePanel from "../components/SchedulePanel/SchedulePanel";
 import styles from "./page.module.css";
 
 export default function HomePage() {
