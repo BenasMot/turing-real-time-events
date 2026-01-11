@@ -1,12 +1,60 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Design tokens (from provided spec) */
+  --color-black-12: #202128;
+  --color-black-15: #292a32;
+  --color-black-18: #2e3038;
+  --color-black-22: #373842;
+  --color-black-26: #41424b;
+
+  --color-grey-50: #7a7c85;
+  --color-grey-92: #e0e0e1;
+
+  --color-purple: #673aff;
+  --color-purple-light: #808cf4;
+
+  --color-red: #ca4365;
+
+  --color-yellow: #d79053;
+  --color-yellow-2: #b08b69;
+
+  /* App theme (dark-first to match the designs) */
+  --app-bg: var(--color-black-12);
+  --app-surface: var(--color-black-15);
+  --app-surface-2: var(--color-black-18);
+  --app-surface-3: var(--color-black-22);
+  --app-surface-4: var(--color-black-26);
+
+  --text-primary: var(--color-grey-92);
+  --text-secondary: var(--color-grey-50);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --divider: rgba(255, 255, 255, 0.08);
+
+  --shadow-elevated: 0 18px 60px rgba(0, 0, 0, 0.45);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  /* Make Next starter vars resolve to our theme */
+  --background: var(--app-bg);
+  --foreground: var(--text-primary);
 }
 
+/* We’re intentionally dark-first. If you later want a light theme, we can add it here. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
   }
 }
 
@@ -16,14 +64,20 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
+  min-height: 100vh;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Baseline reset */
 * {
   box-sizing: border-box;
   padding: 0;
@@ -35,8 +89,17 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Reasonable defaults for media */
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-purple-light);
+  outline-offset: 2px;
 }

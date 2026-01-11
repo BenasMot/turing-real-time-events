@@ -1,141 +1,200 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+/* -----------------------------
+   Top bar
+------------------------------ */
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: linear-gradient(
+    180deg,
+    rgba(32, 33, 40, 0.96) 0%,
+    rgba(32, 33, 40, 0.72) 70%,
+    rgba(32, 33, 40, 0) 100%
+  );
+
+  border-bottom: 1px solid var(--divider);
+  backdrop-filter: blur(10px);
+}
+
+.topBarInner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
 
   display: flex;
-  min-height: 100vh;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  justify-content: flex-end;
+
+  padding: 14px 24px;
 }
+
+.topBarSpacer {
+  flex: 1 1 auto;
+}
+
+.primaryCta {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+
+  background: var(--color-purple);
+  color: var(--color-grey-92);
+
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryCta:hover {
+    filter: brightness(1.05);
+    cursor: pointer;
+  }
+}
+
+.primaryCta:active {
+  transform: translateY(1px);
+}
+
+/* -----------------------------
+   Main layout shell
+------------------------------ */
 
 .main {
-  display: flex;
-  min-height: 100vh;
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
+.shell {
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 420px 1px minmax(0, 1fr);
+  align-items: start;
+
+  gap: 0;
+  padding: 26px 24px 64px 24px;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+.leftPane {
+  min-width: 0;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.divider {
+  width: 1px;
+  height: calc(100vh - 80px);
+  position: sticky;
+  top: 74px;
+  background: var(--divider);
+  border-radius: 1px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.rightPane {
+  min-width: 0;
+  padding-left: 28px;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.article {
+  background: transparent;
+  min-height: 60vh;
+}
+
+.h1 {
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+.p {
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  color: rgba(224, 224, 225, 0.82);
+
+  margin-top: 18px;
+  max-width: 760px;
+}
+
+/* -----------------------------
+   Breakpoints
+------------------------------ */
+
+/* Tablet and down */
+@media (max-width: 991px) {
+  .topBarInner {
+    padding: 12px 18px;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .shell {
+    grid-template-columns: 360px 1px minmax(0, 1fr);
+    padding: 22px 18px 56px 18px;
+  }
+
+  .rightPane {
+    padding-left: 20px;
+  }
+
+  .h1 {
+    font-size: 34px;
+    line-height: 42px;
+    letter-spacing: -0.8px;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+/* Mobile option A: stack schedule then content */
+@media (max-width: 767px) {
+  .topBarInner {
+    padding: 10px 14px;
   }
 
-  .intro {
-    gap: 16px;
+  .primaryCta {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    justify-content: center;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 40px 14px;
+    gap: 18px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .divider {
+    display: none;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .rightPane {
+    padding-left: 0;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .h1 {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+
+  .p {
+    line-height: 26px;
   }
 }

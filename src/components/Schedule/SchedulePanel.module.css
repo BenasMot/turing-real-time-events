@@ -1,0 +1,82 @@
+.panel {
+  background: var(--app-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+
+  padding: var(--space-5);
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--space-2) 0 var(--space-4) 0;
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.sections {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.items {
+  display: grid;
+  gap: 10px;
+}
+
+.emptyState {
+  border-radius: var(--radius-md);
+  background: var(--app-surface-3);
+  color: var(--text-secondary);
+  padding: var(--space-4);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Slightly tighter on smaller screens */
+@media (max-width: 991px) {
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .sections {
+    gap: var(--space-4);
+  }
+}
+
+/* Mobile: match stacked layout spacing */
+@media (max-width: 767px) {
+  .panel {
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 22px;
+  }
+}

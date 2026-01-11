@@ -1,0 +1,192 @@
+.card {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--app-surface-4);
+  color: var(--text-primary);
+  text-align: left;
+
+  display: grid;
+  gap: 8px;
+
+  box-shadow: none;
+}
+
+.interactive {
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive:hover {
+    filter: brightness(1.05);
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rightMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.statusLabel {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.statusLabel_overdue {
+  color: var(--color-red);
+}
+
+.statusLabel_live {
+  color: var(--color-yellow);
+}
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kindWrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.kind {
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  opacity: 0.75;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Type accent colors */
+.kind[data-kind="correction"] {
+  color: var(--color-purple-light);
+}
+
+.kind[data-kind="meeting"] {
+  color: var(--color-yellow-2);
+}
+
+.kind[data-kind="session"] {
+  color: var(--text-secondary);
+}
+
+.timesWrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.times {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.time {
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* -----------------------------
+   State variants
+------------------------------ */
+
+.state_neutral {
+  background: var(--app-surface-4);
+  color: var(--text-primary);
+}
+
+/* In progress (orange/yellow card) */
+.state_in_progress {
+  background: var(--color-yellow);
+  color: var(--color-grey-92);
+}
+
+.state_in_progress .times,
+.state_in_progress .kind {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.state_in_progress .statusLabel_live {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Past (dimmed card) */
+.state_past {
+  background: var(--app-surface-3);
+  color: rgba(224, 224, 225, 0.35);
+}
+
+.state_past .times,
+.state_past .kind {
+  color: rgba(122, 124, 133, 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Past hover appears similar to neutral hover in your screenshot */
+  .interactive.state_past:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* Overdue (neutral card, with red label) */
+.state_overdue {
+  background: var(--app-surface-4);
+  color: var(--text-primary);
+}
+
+.state_overdue .statusLabel_overdue {
+  color: var(--color-red);
+}
+
+/* -----------------------------
+   Button / link reset
+------------------------------ */
+
+a.card,
+button.card {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  text-decoration: none;
+}
+
+button.card:focus {
+  outline: none;
+}
