@@ -51,7 +51,11 @@ export default function EventModal(props: EventModalProps) {
     () => formatTimeRangeLabel(start, end),
     [start, end],
   );
-  const startsInLabel = useMemo(() => formatStartsInLabel(start), [start]);
+
+  const relativeLabel = useMemo(
+    () => formatRelativeWindowLabel(nowMs, start, end),
+    [nowMs, start, end],
+  );
 
   return (
     <Modal isOpen={isOpen} onEscClick={handleClose} onOffClick={handleClose}>
@@ -74,7 +78,7 @@ export default function EventModal(props: EventModalProps) {
           </Box>
 
           <Text as="div" variant="muted" css={{ opacity: 0.6 }}>
-            {startsInLabel}
+            {relativeLabel}
           </Text>
 
           <Button
@@ -149,13 +153,23 @@ function formatGMTOffsetLabel(d: Date) {
   return mm === "00" ? `GMT${sign}${hh}` : `GMT${sign}${hh}:${mm}`;
 }
 
-function formatStartsInLabel(start: Date) {
-  const now = new Date();
-  const diffMs = start.getTime() - now.getTime();
+function formatRelativeWindowLabel(nowMs: number, start: Date, end: Date) {
+  const startMs = start.getTime();
+  const endMs = end.getTime();
 
-  if (diffMs <= 0) return "Starts in: now.";
+  if (nowMs < startMs) {
+    return `Starts in: ${formatDurationLabel(startMs - nowMs)}.`;
+  }
 
-  const totalMinutes = Math.floor(diffMs / 60000);
+  if (nowMs < endMs) {
+    return `Ends in: ${formatDurationLabel(endMs - nowMs)}.`;
+  }
+
+  return `Ended: ${formatDurationLabel(nowMs - endMs)} ago.`;
+}
+
+function formatDurationLabel(diffMs: number) {
+  const totalMinutes = Math.floor(Math.abs(diffMs) / 60000);
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes - days * 60 * 24) / 60);
   const minutes = totalMinutes - days * 60 * 24 - hours * 60;
@@ -165,5 +179,5 @@ function formatStartsInLabel(start: Date) {
   if (hours) parts.push(`${hours}h`);
   if (minutes) parts.push(`${minutes}min`);
 
-  return `Starts in: ${parts.join(" ")}.`;
+  return parts.length ? parts.join(" ") : "0min";
 }
