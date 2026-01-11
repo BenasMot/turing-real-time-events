@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
+import { useEffect } from "react";
 
 export default function ModalHost() {
-  React.useEffect(() => {
+  useEffect(() => {
     const existing = document.getElementById("modal-root");
     if (existing) return;
 

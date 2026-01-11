@@ -1,5 +1,4 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, MouseEventHandler } from "react";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
 import Card from "./Card";
 
@@ -57,7 +56,7 @@ export default function ClickableCard(props: ClickableCardProps) {
       "disabled"
     >;
 
-    const handleClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+    const handleClick: MouseEventHandler<HTMLAnchorElement> = (e) => {
       if (disabled) {
         e.preventDefault();
         e.stopPropagation();

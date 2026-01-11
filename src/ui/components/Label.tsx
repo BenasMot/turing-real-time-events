@@ -1,5 +1,9 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type {
+  ComponentPropsWithoutRef,
+  CSSProperties,
+  ElementType,
+  ReactNode,
+} from "react";
 import { cx } from "@/utils/cx";
 import { css } from "../styled-system/css";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
@@ -11,10 +15,10 @@ type AsProp<T extends ElementType> = { as?: T };
 
 type LabelOwnProps = {
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 
   text?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 
   kind?: LabelKind;
   size?: LabelSize;

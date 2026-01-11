@@ -1,6 +1,7 @@
 "use client";
 
-import * as React from "react";
+import type { MouseEventHandler, ReactNode } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { css } from "../styled-system/css";
 
@@ -8,7 +9,7 @@ export interface ModalProps {
   isOpen?: boolean;
   onEscClick: () => void;
   onOffClick: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function getModalRoot(): HTMLElement | null {
@@ -18,7 +19,7 @@ function getModalRoot(): HTMLElement | null {
 export default function Modal(props: ModalProps) {
   const { isOpen = false, onEscClick, onOffClick, children } = props;
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -71,9 +72,7 @@ export default function Modal(props: ModalProps) {
     pointerEvents: "auto",
   });
 
-  const handleOverlayMouseDown: React.MouseEventHandler<HTMLDivElement> = (
-    e,
-  ) => {
+  const handleOverlayMouseDown: MouseEventHandler<HTMLDivElement> = (e) => {
     if (e.target !== e.currentTarget) return;
     onOffClick();
   };

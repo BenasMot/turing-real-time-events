@@ -1,4 +1,3 @@
-import * as React from "react";
 import SchedulePanel from "../components/SchedulePanel/SchedulePanel";
 import { Box, Button, Card, Text } from "../ui/components";
 

@@ -1,5 +1,8 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type {
+  CSSProperties,
+  ComponentPropsWithoutRef,
+  ElementType,
+} from "react";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
 import Box from "./Box";
 
@@ -10,7 +13,7 @@ type AsProp<T extends ElementType> = { as?: T };
 
 type CardOwnProps = {
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 
   variant?: CardVariant;
   padding?: CardPadding;

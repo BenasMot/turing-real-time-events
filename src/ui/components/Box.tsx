@@ -1,5 +1,8 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type {
+  CSSProperties,
+  ComponentPropsWithoutRef,
+  ElementType,
+} from "react";
 import { cx } from "@/utils/cx";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
 import { css } from "../styled-system/css";
@@ -8,7 +11,7 @@ type AsProp<T extends ElementType> = { as?: T };
 
 type BoxOwnProps = {
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 
   flex?: boolean;
   direction?: "row" | "column" | "row-reverse" | "column-reverse";

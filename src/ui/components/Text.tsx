@@ -1,5 +1,8 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type {
+  ComponentPropsWithoutRef,
+  CSSProperties,
+  ElementType,
+} from "react";
 import { css } from "../styled-system/css";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
 import { cx } from "@/utils/cx";
@@ -12,7 +15,7 @@ type TextWeight = "regular" | "medium" | "semibold";
 
 type TextOwnProps = {
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 
   variant?: TextVariant;
   size?: TextSize;

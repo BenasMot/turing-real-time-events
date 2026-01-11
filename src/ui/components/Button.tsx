@@ -1,5 +1,9 @@
-import * as React from "react";
-import type { ComponentPropsWithoutRef } from "react";
+import type {
+  CSSProperties,
+  ComponentPropsWithoutRef,
+  MouseEventHandler,
+  ReactNode,
+} from "react";
 import { css } from "../styled-system/css";
 import type { SystemStyleObject } from "../styled-system/types/system-types";
 import { cx } from "@/utils/cx";
@@ -9,17 +13,17 @@ export type ButtonSize = "sm" | "md";
 
 type BaseButtonProps = {
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 
   variant?: ButtonVariant;
   size?: ButtonSize;
 
   disabled?: boolean;
 
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 
-  children?: React.ReactNode;
+  children?: ReactNode;
 
   css?: SystemStyleObject;
 };
@@ -203,7 +207,7 @@ export default function Button(props: ButtonProps) {
       keyof BaseButtonProps
     >;
 
-    const handleClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+    const handleClick: MouseEventHandler<HTMLAnchorElement> = (e) => {
       if (disabled) {
         e.preventDefault();
         e.stopPropagation();
