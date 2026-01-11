@@ -4,6 +4,7 @@ import type { ScheduleEntry } from "@/types/ScheduleEntry";
 import { ScheduleEntryType } from "@/types/ScheduleEntry";
 import { Box, Button, Label, Modal, ModalContent, Text } from "@/ui/components";
 import { useMemo, useState } from "react";
+import { isWithinWindow, useNow } from "@/hooks/useNow";
 
 export interface EventModalProps {
   entry: ScheduleEntry;
@@ -26,13 +27,19 @@ export default function EventModal(props: EventModalProps) {
 
   const isReview = entry.type === ScheduleEntryType.review;
 
-  // eslint-disable-next-line react-hooks/purity
-  const nowMs = Date.now();
+  const nowMs = useNow();
   const leewayMs = 10 * 60 * 1000;
   const startMs = start.getTime();
   const endMs = end.getTime();
-  const isWithinLiveWindow =
-    startMs - leewayMs <= nowMs && nowMs < endMs + leewayMs;
+
+  const isWithinLiveWindow = isWithinWindow({
+    nowMs,
+    startMs,
+    endMs,
+    leewayBeforeMs: leewayMs,
+    leewayAfterMs: leewayMs,
+  });
+
   const canOpenUrl = Boolean(url) && isWithinLiveWindow;
 
   const handleClose = () => {

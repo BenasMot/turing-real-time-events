@@ -1,4 +1,5 @@
 import type { ScheduleEntry } from "@/types/ScheduleEntry";
+import { useNow } from "@/hooks/useNow";
 import { useScheduleEntries } from "./useScheduleEntries";
 
 export interface LiveScheduleEntryResult {
@@ -7,8 +8,7 @@ export interface LiveScheduleEntryResult {
 
 export const useLiveScheduleEntry = (): LiveScheduleEntryResult => {
   const entries = useScheduleEntries();
-  // eslint-disable-next-line react-hooks/purity
-  const now = Date.now();
+  const now = useNow();
 
   let live: ScheduleEntry | undefined;
 
