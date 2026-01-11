@@ -26,6 +26,15 @@ export default function EventModal(props: EventModalProps) {
 
   const isReview = entry.type === ScheduleEntryType.review;
 
+  // eslint-disable-next-line react-hooks/purity
+  const nowMs = Date.now();
+  const leewayMs = 10 * 60 * 1000;
+  const startMs = start.getTime();
+  const endMs = end.getTime();
+  const isWithinLiveWindow =
+    startMs - leewayMs <= nowMs && nowMs < endMs + leewayMs;
+  const canOpenUrl = Boolean(url) && isWithinLiveWindow;
+
   const handleClose = () => {
     if (!isControlled) setUncontrolledOpen(false);
     onClose?.();
@@ -65,7 +74,7 @@ export default function EventModal(props: EventModalProps) {
             variant="primary"
             size="md"
             href={url ?? "#"}
-            disabled={!url}
+            disabled={!canOpenUrl}
             css={{
               width: "100%",
               height: "60px",
@@ -75,7 +84,7 @@ export default function EventModal(props: EventModalProps) {
               lineHeight: "20px",
             }}
           >
-            {url ? "Join meeting" : "No link available"}
+            Join meeting
           </Button>
         </Box>
       </ModalContent>
