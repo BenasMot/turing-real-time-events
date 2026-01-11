@@ -4,12 +4,18 @@ import { eventToScheduleEvent } from "@/utils/eventToScheduleEvent";
 import { reviewToSchedulereview } from "@/utils/reviewToScheduleReview";
 import { useQuery } from "@tanstack/react-query";
 
+const QUERY_KEY = ["scheduleEntries"] as const;
+
+function msUntilNextMinute(nowMs: number) {
+  const nextMinuteMs = Math.ceil(nowMs / 60000) * 60000;
+  return nextMinuteMs - nowMs;
+}
+
 export const useScheduleEntries = () => {
   const { data } = useQuery({
-    queryKey: ["scheduleEntries"],
+    queryKey: QUERY_KEY,
     queryFn: async () => {
       const [events, reviews] = await Promise.all([getEvents(), getReviews()]);
-
       const scheduleEvents = events.map(eventToScheduleEvent);
       const scheduleReviews = reviews.map(reviewToSchedulereview);
 
@@ -21,7 +27,11 @@ export const useScheduleEntries = () => {
 
       return { entries };
     },
-    refetchInterval: 60 * 1000,
+    refetchInterval: () => {
+      const nowMs = Date.now();
+      const delay = msUntilNextMinute(nowMs);
+      return delay === 0 ? 60_000 : delay;
+    },
   });
 
   return data?.entries || [];
