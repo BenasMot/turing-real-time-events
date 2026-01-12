@@ -31,43 +31,41 @@ function getPresentation(entry: ScheduleEntry): {
   startTime: string;
   endTime: string;
 } {
+  const now = Date.now();
   const startTime = formatTimeHHMM(entry.start);
   const endTime = formatTimeHHMM(entry.end);
 
-  if (entry.type === ScheduleEntryType.event) {
-    const isPast = entry.end.getTime() < Date.now();
+  const isPast = entry.end.getTime() < now;
+  const isOngoing = entry.start.getTime() <= now && entry.end.getTime() > now;
 
+  if (entry.type === ScheduleEntryType.event) {
     const kind =
-      entry.category === EventCategory.meeting
-        ? ("meeting" as const)
-        : ("session" as const);
+      entry.category === EventCategory.meeting ? "meeting" : "session";
 
     return {
       title: entry.summary,
       kind,
       kindLabel: kind === "meeting" ? "MEETING" : "SESSION",
-      state: isPast ? "past" : "neutral",
-      statusLabel: undefined,
+      state: isPast ? "past" : isOngoing ? "in_progress" : "neutral",
+      statusLabel: isOngoing ? "Live" : undefined,
       startTime,
       endTime,
     };
   }
 
-  // review
-  const isPast = entry.end.getTime() < Date.now();
-  const isOverdue = entry.state === ReviewState.pending && isPast;
+  const isOverdue = entry.state !== ReviewState.completed && isPast;
 
   let state: ScheduleEventState = "neutral";
   let statusLabel: string | undefined;
 
   if (entry.state === ReviewState.completed) {
     state = "past";
-  } else if (entry.state === ReviewState.in_progress) {
-    state = "in_progress";
-    statusLabel = "Live";
   } else if (isOverdue) {
     state = "overdue";
     statusLabel = "Overdue";
+  } else if (isOngoing) {
+    state = "in_progress";
+    statusLabel = "Live";
   } else {
     state = "neutral";
   }
